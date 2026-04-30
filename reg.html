@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+</head>
+<body>
+    <div class="container">
+        <h1 align="center">Регистрация</h1>
+        <form id="myForm" onsubmit="validateForm(event)">
+            <label for="login">Логин:</label>
+            <input type="text" id="login" name="login"><br>
+            
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password"><br>
+            
+            <label for="confirmPassword">Подтвердите пароль:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword"><br>
+            
+            <label for="email">Адрес электронной почты:</label>
+            <input type="email" id="email" name="email"><br>
+            
+            <label for="name">Имя:</label>
+            <input type="text" id="name" name="name"><br>
+            
+            <label for="age">Возраст:</label>
+            <input type="text" id="age" name="age"><br>
+            
+            <label for="phone">Номер телефона:</label>
+            <input type="tel" id="phone" name="phone"><br>
+            
+            <button type="submit" id="btn">Зарегистрироваться</button>
+        </form>
+        <p id="errorMessages" style="color: red;"></p>
+    </div>
+    
+    <script src="script.js">
+function validateForm(event) {
+    // Отменяем автоматическую отправку формы и перезагрузку страницы
+    event.preventDefault();
+    
+    // Получаем значения всех полей формы
+    const login = document.querySelector('#login').value;
+    const password = document.querySelector('#password').value;
+    const confirmPassword = document.querySelector('#confirmPassword').value;
+    const email = document.querySelector('#email').value;
+    const name = document.querySelector('#name').value;
+    const age = document.querySelector('#age').value;
+    const phone = document.querySelector('#phone').value;
+    
+    // Массив для хранения сообщений об ошибках
+    const errors = [];
+    
+    // Проверка на заполнение всех полей
+    if (!login || !password || !confirmPassword || !email || !name || !age || !phone) {
+        alert('Пожалуйста, заполните все поля');
+        return;
+    }
+    
+    // а) Валидация логина: 5-10 символов, только латинские буквы и цифры
+    const loginRegex = /^[a-zA-Z0-9]{5,10}$/;
+    if (!loginRegex.test(login)) {
+        errors.push("Логин должен содержать 5-10 символов и только латинские буквы (заглавные или строчные) и цифры!");
+    }
+    
+    // б) Валидация пароля: 8-15 символов, буквы, цифры, символы 0 _ -, 
+    // минимум одна заглавная, одна строчная буква и одна цифра
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z0-9_\-]{8,15}$/;
+    if (!passwordRegex.test(password)) {
+        errors.push("Пароль должен содержать буквы, цифры и символы _, - (8-15 символов). Должен содержать минимум одну заглавную букву, одну строчную букву и одну цифру!");
+    }
+    
+    // в) Проверка совпадения паролей
+    if (password !== confirmPassword) {
+        errors.push("Подтверждение пароля не совпадает с паролем!");
+    }
+    
+    // г) Валидация email: правильная форма email
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(email)) {
+        errors.push("Введите корректный адрес электронной почты!");
+    }
+    
+    // д) Валидация имени: только русские буквы (регистр не важен)
+    const nameRegex = /^[а-яА-ЯёЁ]+$/;
+    if (!nameRegex.test(name)) {
+        errors.push("Имя должно содержать только буквы на русском языке!");
+    }
+    
+    // е) Валидация возраста: число от 18 до 80
+    const ageNum = parseInt(age, 10);
+    if (isNaN(ageNum) || ageNum < 18 || ageNum > 80) {
+        errors.push("Возраст должен быть числом в диапазоне от 18 до 80 лет!");
+    }
+    
+    // ж) Валидация телефона: 11-12 цифр, без скобок
+    const phoneRegex = /^\d{11,12}$/;
+    if (!phoneRegex.test(phone)) {
+        errors.push("Номер телефона должен содержать от 11 до 12 цифр и не содержать скобок!");
+    }
+    
+    // Выводим сообщения об ошибках
+    const errorContainer = document.querySelector('#errorMessages');
+    
+    if (errors.length > 0) {
+        // Если есть ошибки, выводим их в параграф
+        errorContainer.innerHTML = errors.join('<br>');
+    } else {
+        // Если все данные валидны
+        errorContainer.innerHTML = '';
+        alert('Вы зарегистрированы');
+        // При желании можно отправить форму на сервер:
+        // document.querySelector('#myForm').submit();
+    }
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+    
